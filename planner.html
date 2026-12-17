@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Trail Planner | Day hike simulator</title>
+    <link rel="icon" href="alpine.svg" />
+    <style>
+      @font-face {
+        font-family: DM;
+        src: url(sans.woff2);
+      }
+      @font-face {
+        font-family: Display;
+        src: url(display.woff2);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f8f6ef;
+        color: #133e3d;
+        font:
+          1rem/1.55 DM,
+          Arial,
+          sans-serif;
+      }
+      main,
+      nav {
+        width: min(1120px, 90%);
+        margin: auto;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        min-height: 76px;
+      }
+      nav a {
+        color: inherit;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      nav a:first-child {
+        margin-right: auto;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font:
+          1.45rem Display,
+          Georgia,
+          serif;
+      }
+      nav a:hover {
+        text-decoration: underline;
+      }
+      header {
+        border-bottom: 1px solid #dbddd4;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2 {
+        font:
+          normal clamp(2.7rem, 5vw, 4.4rem) / 1.1 Display,
+          Georgia,
+          serif;
+        letter-spacing: -0.035em;
+      }
+      h2 {
+        font-size: 1.8rem;
+      }
+      .intro {
+        margin: 36px 0 25px;
+      }
+      .intro p {
+        margin-top: 10px;
+        color: #47605c;
+        font-size: 1.06rem;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 0.95fr 1.1fr;
+        gap: 24px;
+        align-items: stretch;
+      }
+      form,
+      .result,
+      .plan {
+        border-radius: 18px;
+        overflow: hidden;
+      }
+      form,
+      .plan {
+        background: #fffefa;
+        padding: clamp(18px, 3vw, 32px);
+        border: 1px solid #deded5;
+      }
+      .row,
+      .times,
+      .summary,
+      .labels,
+      .saved-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        border: 1px solid #c8cfc7;
+        border-radius: 9px;
+        cursor: pointer;
+        background: transparent;
+        font-weight: 600;
+        padding: 10px 16px;
+      }
+      button:hover {
+        background: #e7efeb;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #e98f4b;
+        outline-offset: 4px;
+      }
+      .reset,
+      .clear {
+        border: 0;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        font-size: 0.94rem;
+        padding: 5px;
+      }
+      .presets {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        margin: 20px 0 24px;
+      }
+      .presets button {
+        font-size: 0.9rem;
+        padding: 8px 12px;
+        flex: auto;
+      }
+      .presets [aria-pressed="true"] {
+        background: #174746;
+        border-color: #174746;
+        color: white;
+      }
+      label,
+      output {
+        font-weight: 600;
+      }
+      output {
+        color: #a24118;
+      }
+      .slider {
+        margin-bottom: 15px;
+      }
+      input[type="range"] {
+        accent-color: #b94f23;
+        width: 100%;
+        margin: 8px 0 0;
+        cursor: pointer;
+        height: 18px;
+      }
+      .times {
+        margin-top: 17px;
+      }
+      .times label {
+        flex: 1;
+        min-width: 0;
+      }
+      input[type="time"] {
+        display: block;
+        width: 100%;
+        background: #f9f9f4;
+        border: 1px solid #ccd4cd;
+        border-radius: 8px;
+        margin-top: 6px;
+        padding: 9px 6px;
+        font-size: 1rem;
+      }
+      .result {
+        background: #103c3d;
+        color: white;
+        display: flex;
+        flex-direction: column;
+      }
+      .landscape {
+        height: clamp(120px, 14vw, 182px);
+        background: url(wasatch.webp) 75% 54% / cover;
+      }
+      .numbers {
+        padding: clamp(20px, 3vw, 34px);
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 22px;
+      }
+      .summary {
+        align-items: flex-start;
+      }
+      .summary span,
+      .labels,
+      .legend {
+        font-size: 0.92rem;
+        color: #e0ebe5;
+      }
+      .summary strong {
+        font:
+          normal clamp(1.7rem, 3vw, 2.55rem) / 1.25 Display,
+          Georgia,
+          serif;
+        display: block;
+        letter-spacing: -0.02em;
+      }
+      .meter {
+        height: 13px;
+        background: #537372;
+        display: flex;
+        border-radius: 12px;
+        overflow: hidden;
+        margin: 9px 0 11px;
+      }
+      .meter i {
+        background: #f9b267;
+        transition: width 0.18s;
+      }
+      .meter b {
+        background: #8ed2bc;
+        transition: width 0.18s;
+      }
+      .meter em {
+        background: #fa8462;
+        transition: width 0.18s;
+      }
+      .legend {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      .legend span:before {
+        content: "";
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #f9b267;
+        margin-right: 6px;
+      }
+      .legend span + span:before {
+        background: #8ed2bc;
+      }
+      .late .legend span + span:before {
+        background: #fa8462;
+      }
+      #status {
+        font-weight: 600;
+        color: #b8f1d2;
+        font-size: 1.2rem;
+      }
+      .late #status {
+        color: #ffc0a1;
+      }
+      #detail {
+        margin-top: 4px;
+        color: #ebf3f0;
+      }
+      #save {
+        background: #ffbc7a;
+        color: #143735;
+        border: 0;
+        padding: 13px;
+      }
+      #save:hover {
+        background: #ffd099;
+      }
+      #save:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      .saved-head {
+        margin: 30px 0 14px;
+      }
+      .plan {
+        padding: 17px 20px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: 10px 0;
+      }
+      .plan div {
+        flex: 1;
+      }
+      .plan button {
+        font-size: 0.92rem;
+        padding: 8px;
+      }
+      .plan p {
+        color: #495e59;
+      }
+      details {
+        margin: 26px 0 50px;
+        max-width: 78ch;
+        color: #435d59;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+      details p {
+        margin-top: 10px;
+      }
+      footer {
+        padding-bottom: 30px;
+        color: #516862;
+        font-size: 0.9rem;
+      }
+      @media (max-width: 800px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .landscape {
+          height: 155px;
+        }
+        .intro {
+          margin-top: 24px;
+        }
+        nav {
+          gap: 16px;
+        }
+        nav a:first-child {
+          font-size: 1.2rem;
+        }
+        nav img {
+          width: 34px;
+        }
+        .plan {
+          flex-wrap: wrap;
+          gap: 9px;
+        }
+        .plan div {
+          flex-basis: 100%;
+        }
+      }
+      @media (max-width: 470px) {
+        nav {
+          min-height: 64px;
+          font-size: 0.9rem;
+        }
+        nav a:first-child {
+          font-size: 0;
+          gap: 0;
+        }
+        nav img {
+          width: 44px;
+        }
+        .summary strong {
+          font-size: 1.55rem;
+        }
+        .legend {
+          gap: 10px;
+        }
+        .times {
+          gap: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Main">
+        <a href="index.html" aria-label="Portfolio home"
+          ><img src="alpine.svg" width="46" alt="" />Portfolio</a
+        ><a href="index.html#resume">Résumé</a><a href="scratch.html">Field Notes</a>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>Trail Planner</h1>
+        <p>Try a route, adjust your pace, and see how much daylight you’ll have left.</p>
+      </div>
+      <div class="layout">
+        <form id="settings">
+          <div class="row">
+            <h2>Your hike</h2>
+            <button class="reset" type="reset">Reset</button>
+          </div>
+          <div class="presets" aria-label="Sample routes" role="group">
+            <button type="button" data-route="2,150" aria-pressed="false">River walk</button>
+            <button type="button" data-route="5,1200" aria-pressed="true">Lake loop</button>
+            <button type="button" data-route="9,3000" aria-pressed="false">Summit</button>
+          </div>
+          <div class="slider">
+            <div class="row">
+              <label for="miles">Total distance</label><output for="miles"></output>
+            </div>
+            <input type="range" min=".5" max="20" step=".5" value="5" id="miles" />
+          </div>
+          <div class="slider">
+            <div class="row"><label for="gain">Elevation gain</label><output for="gain"></output></div>
+            <input type="range" min="0" max="6000" step="50" value="1200" id="gain" />
+          </div>
+          <div class="slider">
+            <div class="row">
+              <label for="pace">Walking speed on flat ground</label><output for="pace"></output>
+            </div>
+            <input type="range" min="1" max="4" step=".1" value="2.5" id="pace" />
+          </div>
+          <div class="slider">
+            <div class="row"><label for="breaks">Breaks</label><output for="breaks"></output></div>
+            <input type="range" min="0" max="120" step="5" value="20" id="breaks" />
+          </div>
+          <div class="times">
+            <label>Start time<input type="time" id="start" required value="13:00" /></label
+            ><label>Sunset<input type="time" id="sunset" required value="18:30" /></label>
+          </div>
+        </form>
+        <section class="result" aria-label="Trip estimate">
+          <div class="landscape"></div>
+          <div class="numbers">
+            <div class="summary">
+              <div><span>Estimated time</span><strong id="duration"></strong></div>
+              <div><span>Finish time</span><strong id="finish"></strong></div>
+            </div>
+            <div>
+              <div class="labels"><span id="left"></span><span id="right"></span></div>
+              <div class="meter" aria-hidden="true"><i></i><b></b><em></em></div>
+              <div class="legend"><span>Hiking &amp; stops</span><span id="balance"></span></div>
+            </div>
+            <div aria-live="polite">
+              <p id="status"></p>
+              <p id="detail"></p>
+            </div>
+            <button id="save">Save for comparison</button>
+          </div>
+        </section>
+      </div>
+      <section id="comparison" hidden>
+        <div class="saved-head">
+          <h2>Saved hikes</h2>
+          <button class="clear" id="clear">Clear all</button>
+        </div>
+        <div id="plans"></div>
+      </section>
+      <details>
+        <summary>How the estimate works</summary>
+        <p>
+          Divide total miles by your flat-ground speed, add 30 minutes per 1,000 feet of ascent, then
+          add breaks. The suggested start leaves an extra hour before sunset. Enter local times for the
+          same day.
+        </p>
+        <p>
+          These are sample routes and rough estimates. Terrain, weather and fitness can change your
+          time. Check trail conditions and actual daylight before heading out. Save up to four plans in
+          this browser for comparison.
+        </p>
+      </details>
+      <footer>Built with AI assistance for a web development project.</footer>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const keys = ["miles", "gain", "pace", "breaks", "start", "sunset"];
+      const routes = [...document.querySelectorAll("[data-route]")];
+      const minutes = (t) => (t ? Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5)) : NaN);
+      function clock(n) {
+        const h = Math.floor(n / 60) % 24;
+        return (
+          (h % 12 || 12) +
+          ":" +
+          String(n % 60).padStart(2, "0") +
+          (h < 12 ? " AM" : " PM") +
+          (n >= 1440 ? " +1d" : "")
+        );
+      }
+      const span = (n) => (n >= 60 ? Math.floor(n / 60) + "h " : "") + (n % 60) + "m";
+      const values = () => keys.map((k) => $(k).value);
+      // Times are minutes after midnight. A 1,000-foot climb adds 30 minutes.
+      function estimate(v) {
+        const [m, g, p, b, s, e] = v;
+        const t = Math.ceil((m / p) * 60 + g * 0.03 + Number(b) - 1e-9);
+        const start = minutes(s),
+          sunset = minutes(e);
+        const route = routes.find((r) => r.dataset.route === m + "," + g);
+        return {
+          t,
+          start,
+          sunset,
+          end: start + t,
+          gap: sunset - start - t,
+          name: route ? route.textContent : "Custom route",
+        };
+      }
+      let saved = [];
+      try {
+        saved = JSON.parse(localStorage.getItem("trail-comparisons-v1") || "[]")
+          .filter(
+            (a) =>
+              Array.isArray(a) &&
+              a.length === 6 &&
+              a.every((x) => typeof x === "string" && /^[0-9.:]+$/.test(x)),
+          )
+          .slice(0, 4);
+      } catch {}
+      function update() {
+        const v = values(),
+          { t, start, sunset, end, gap, name } = estimate(v);
+        document
+          .querySelectorAll("output")
+          .forEach(
+            (el, i) =>
+              (el.value = Number(v[i]).toLocaleString("en-US") + [" mi", " ft", " mph", " min"][i]),
+          );
+        routes.forEach((r) => r.setAttribute("aria-pressed", r.textContent === name));
+        const valid = Number.isFinite(gap),
+          late = gap < 0;
+        document.querySelector(".result").classList.toggle("late", late);
+        $("duration").textContent = span(t);
+        $("finish").textContent = valid ? clock(end) : "—";
+        $("left").textContent = valid ? clock(start) : "Start";
+        $("right").textContent = valid
+          ? late
+            ? "Finish " + clock(end)
+            : "Sunset " + clock(sunset)
+          : "Sunset";
+        const total = Math.max(t, sunset - start),
+          lit = Math.max(0, Math.min(t, sunset - start));
+        [lit, Math.max(0, gap), t - lit].forEach(
+          (n, i) =>
+            (document.querySelector(".meter").children[i].style.width =
+              (valid ? (n / total) * 100 : 0) + "%"),
+        );
+        $("balance").textContent = late ? "After sunset" : "Daylight left";
+        $("status").textContent = !valid
+          ? "Enter both times"
+          : gap === 0
+            ? "Finish at sunset"
+            : span(Math.abs(gap)) + (late ? " past sunset" : " before sunset");
+        const latest = sunset - t - 60;
+        $("detail").textContent = !valid
+          ? "Choose a start and sunset on the same day."
+          : latest < 0
+            ? "This trip cannot fit before sunset with an hour to spare. Try a shorter route."
+            : (gap >= 60 ? "You could start as late as " : "Start by ") +
+              clock(latest) +
+              " to keep an hour of daylight in reserve.";
+        const duplicate = saved.some((a) => a.join() === v.join());
+        $("save").disabled = !valid || duplicate || saved.length >= 4;
+        $("save").textContent = duplicate
+          ? "Saved below"
+          : saved.length >= 4
+            ? "Remove a plan to save another"
+            : "Save for comparison";
+      }
+      // Rebuild the comparison list after saving or removing a hike.
+      function render() {
+        $("comparison").hidden = !saved.length;
+        $("plans").replaceChildren();
+        saved.forEach((v, i) => {
+          const { name, t, start, end, gap } = estimate(v);
+          const plan = document.createElement("div");
+          plan.className = "plan";
+          const box = document.createElement("div"),
+            title = document.createElement("strong"),
+            p = document.createElement("p");
+          title.textContent = name + " · " + v[0] + " mi · " + v[1] + " ft · " + span(t);
+          p.textContent =
+            clock(start) +
+            " – " +
+            clock(end) +
+            " · " +
+            span(Math.abs(gap)) +
+            (gap < 0 ? " after sunset" : " before sunset");
+          box.append(title, p);
+          plan.append(box);
+          for (const label of ["Load", "Remove"]) {
+            const btn = document.createElement("button");
+            btn.textContent = label;
+            btn.onclick = () => {
+              if (label === "Load") {
+                v.forEach((x, j) => ($(keys[j]).value = x));
+                update();
+                $("miles").focus();
+              } else {
+                saved.splice(i, 1);
+                render();
+              }
+            };
+            plan.append(btn);
+          }
+          $("plans").append(plan);
+        });
+        try {
+          localStorage.setItem("trail-comparisons-v1", JSON.stringify(saved));
+        } catch {}
+        update();
+      }
+      routes.forEach(
+        (r) =>
+          (r.onclick = () => {
+            [$("miles").value, $("gain").value] = r.dataset.route.split(",");
+            update();
+          }),
+      );
+      $("settings").oninput = update;
+      $("settings").onreset = () => setTimeout(update, 0);
+      $("settings").onsubmit = (e) => e.preventDefault();
+      $("save").onclick = () => {
+        saved.push(values());
+        render();
+      };
+      $("clear").onclick = () => {
+        saved = [];
+        render();
+      };
+      render();
+    </script>
+  </body>
+</html>

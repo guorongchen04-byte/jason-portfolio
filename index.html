@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Jason’s finance studies at Brigham Young University, résumé, Utah hiking field notes and interactive trail planner."
+    />
+    <title>Jason | Finance student at BYU</title>
+    <link rel="icon" href="alpine.svg" />
+    <link rel="preload" href="display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="bootstrap.min.css" />
+    <link rel="stylesheet" href="portfolio.css" />
+  </head>
+  <body id="home">
+    <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+    <header>
+      <nav class="navbar navbar-expand-md shell" aria-label="Main">
+        <a class="navbar-brand d-flex align-items-center" href="#home"
+          ><img src="alpine.svg" width="49" height="36" alt="" />Jason</a
+        >
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#menu"
+          aria-controls="menu"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <div class="navbar-nav ms-auto align-items-md-center">
+            <a class="nav-link active" href="#home" aria-current="page">Home</a>
+            <a class="nav-link" href="#resume">Résumé</a>
+            <a class="nav-link" href="scratch.html">Field Notes</a>
+            <a class="btn planner" href="planner.html"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5" />
+                <path d="m16.5 7.5-3 6-6 3 3-6z" /></svg
+              >Trail Planner</a
+            >
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero d-flex align-items-center" aria-labelledby="greeting">
+        <div class="shell">
+          <div class="hero-copy">
+            <div class="place">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.8" /></svg
+              >Provo, Utah
+            </div>
+            <h1 id="greeting">Hi, I’m Jason<span>.</span></h1>
+            <p>I’m a finance student at Brigham Young University and a former tour guide at PCC.</p>
+            <div class="actions d-flex flex-wrap">
+              <a class="btn primary" href="#resume"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 2.5h9l5 5v14H5zM14 3v5h5M9 12h6m-6 4h6" /></svg
+                >View résumé</a
+              >
+              <a class="btn secondary" href="scratch.html"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 6C9 4 6 4 2 4.5v15c4-.5 7-.5 10 1.5 3-2 6-2 10-1.5v-15C18 4 15 4 12 6Zm0 0v15"
+                  /></svg
+                >Field notes</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="resume" class="shell" aria-labelledby="resume-title">
+        <div class="print-only">
+          <h1>Jason</h1>
+          <p>Provo, Utah · Finance student at Brigham Young University</p>
+        </div>
+        <div class="resume-bar d-flex align-items-center">
+          <h2 id="resume-title">Résumé</h2>
+          <span class="rule"></span>
+          <button type="button" class="btn print" onclick="window.print()">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17.5 11.5h.5" /></svg
+            >Print résumé
+          </button>
+        </div>
+        <div class="row gy-4 overview">
+          <section class="col-md-4">
+            <h3>
+              <span
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 9 12 4l10 5-10 5L2 9Zm4 2v6q6 5 12 0v-6m4-2v7" /></svg></span
+              >Education
+            </h3>
+            <h4>Brigham Young University</h4>
+            <p>Finance · Undergraduate</p>
+            <p class="meta">Expected graduation in 2028</p>
+          </section>
+          <section class="col-md-4">
+            <h3>
+              <span
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="2" y="7" width="20" height="14" rx="2" />
+                  <path d="M8 7V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v3M2 12q10 4 20 0M12 12v4" /></svg></span
+              >Experience
+            </h3>
+            <h4>Tour Guide · PCC</h4>
+            <p>
+              Led tours for visitors, explaining points of interest and answering questions along the
+              way.
+            </p>
+          </section>
+          <section class="col-md-4">
+            <h3>
+              <span
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m12 2 3.2 6.4 7 1-5 5 1.2 7-6.4-3.3-6.4 3.3 1.2-7-5-5 7-1Z" /></svg></span
+              >Skills
+            </h3>
+            <ul class="list-unstyled d-flex flex-wrap skills">
+              <li>Public speaking</li>
+              <li>Visitor service</li>
+              <li>Group leadership</li>
+              <li>HTML &amp; CSS</li>
+            </ul>
+          </section>
+        </div>
+        <section class="project row align-items-center g-0">
+          <div class="col-md-5">
+            <img
+              class="img-fluid"
+              src="zion.webp"
+              width="1983"
+              height="793"
+              loading="lazy"
+              alt="Illustration of red sandstone cliffs above the Virgin River in Zion Canyon"
+            />
+          </div>
+          <div class="col-md-7 project-text">
+            <div class="kicker">Course project</div>
+            <h3>Planning a day on the trail</h3>
+            <p>
+              How much daylight will be left after a hike? For my web development project, I used HTML,
+              CSS and JavaScript with AI assistance to build a calculator that compares routes and
+              estimates finish times.
+            </p>
+            <div class="d-flex flex-wrap gap-4">
+              <a href="planner.html">Try the trail planner</a
+              ><a href="scratch.html">Read my field notes</a>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+    <footer>
+      <div class="shell d-flex justify-content-between align-items-center">
+        <span>Jason · Provo, Utah</span><a href="#home">Back to top</a>
+      </div>
+    </footer>
+    <script src="bootstrap.bundle.min.js"></script>
+    <script>
+      const menu = document.querySelector("#menu");
+      menu.querySelectorAll("a").forEach((a) =>
+        a.addEventListener("click", () => {
+          if (menu.classList.contains("show")) bootstrap.Collapse.getOrCreateInstance(menu).hide();
+        }),
+      );
+    </script>
+  </body>
+</html>

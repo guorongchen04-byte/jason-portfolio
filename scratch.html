@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Utah Field Notes | Jason</title>
+    <meta
+      name="description"
+      content="Planning a day hike in Utah, with a Zion Canyon time-lapse, interactive national park visitation data, and a daylight calculator."
+    />
+    <link rel="icon" href="alpine.svg" />
+    <link rel="stylesheet" href="scratch.css" />
+  </head>
+  <body id="top">
+    <header>
+      <nav class="wrap" aria-label="Main">
+        <a class="brand" href="index.html"
+          ><img src="alpine.svg" width="46" height="34" alt="" />Jason</a
+        >
+        <a href="index.html">Home</a><a href="index.html#resume">Résumé</a>
+        <a class="button" href="planner.html">Trail Planner</a>
+      </nav>
+    </header>
+    <main>
+      <div class="opening wrap">
+        <p class="eyebrow">A hiking notebook</p>
+        <h1>Utah Field Notes</h1>
+        <p class="lead">
+          A few miles on a map can take an entire afternoon. Here’s how I’d budget my time for a day
+          hike in Utah’s canyon country.
+        </p>
+        <div class="jump">
+          <a href="#checklist">Trip checklist</a><a href="#film">Time-lapse</a
+          ><a href="#parks">Park data</a>
+        </div>
+      </div>
+      <figure>
+        <img
+          class="panorama"
+          src="zion.webp"
+          alt="An illustrated view of the Virgin River winding through the towering red sandstone walls of Zion Canyon."
+        />
+        <figcaption class="wrap">Zion Canyon, Utah · Digital illustration</figcaption>
+      </figure>
+      <div class="wrap">
+        <div class="journal" id="checklist">
+          <section>
+            <p class="eyebrow">Before leaving</p>
+            <h2>My trip checklist</h2>
+            <ol>
+              <li>
+                <strong>Read the route in both directions.</strong>
+                <ul>
+                  <li>Check the round-trip distance and total climb.</li>
+                  <li>Mark a turnaround point on an offline map.</li>
+                </ul>
+              </li>
+              <li>
+                <strong>Count the stops.</strong>
+                <ul>
+                  <li>Allow time for photos, lunch and shade breaks.</li>
+                  <li>Work backward from sunset to choose a start time.</li>
+                </ul>
+              </li>
+              <li>
+                <strong>Make a shorter backup plan.</strong>
+                <ul>
+                  <li>Check the park’s current alerts before leaving.</li>
+                  <li>Share the route and expected return time with a friend.</li>
+                </ul>
+              </li>
+            </ol>
+          </section>
+          <aside>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 48 48"
+              width="54"
+              height="54"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+            >
+              <circle cx="24" cy="24" r="20" />
+              <path d="m34 14-6 14-14 6 6-14zM20 20l8 8" />
+            </svg>
+            <h2>How late can I start?</h2>
+            <p>
+              Take a 5-mile loop with 1,200 feet of climbing. At 2.5 mph, with a 20-minute break, my
+              estimate is 2 hours and 56 minutes. What changes if I slow down?
+            </p>
+            <a href="planner.html" class="button">Open Trail Planner</a>
+          </aside>
+        </div>
+        <div id="film" class="film">
+          <div>
+            <p class="eyebrow">On film</p>
+            <h2>Light on the canyon walls</h2>
+            <p>
+              At 0:26 in this National Geographic time-lapse, watch the light move across Zion. A ridge
+              can cast a long shadow while there’s still light in the sky.
+            </p>
+            <a
+              href="https://www.youtube.com/watch?v=9d8wWcJLnFI&amp;t=26s"
+              target="_blank"
+              rel="noopener"
+              >Watch on YouTube</a
+            >
+          </div>
+          <iframe
+            title="Dazzling Time-Lapse Reveals America’s Great Spaces by National Geographic"
+            src="https://www.youtube.com/embed/9d8wWcJLnFI?start=26"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <section class="data" id="parks">
+          <p class="eyebrow">In the numbers</p>
+          <h2>When do people visit?</h2>
+          <p>
+            In Kinsey N. Miller’s historical dashboard, July stands out. Move the year slider below the
+            line chart to compare different time periods. How does Zion’s rank change? The series ends
+            in 2017 and shows historical visits.
+          </p>
+          <a
+            href="https://public.tableau.com/app/profile/kinsey.n.miller/viz/USNationalParksVisitationTrends/Dashboard"
+            target="_blank"
+            rel="noopener"
+            >Open the interactive chart on Tableau Public</a
+          >
+          <p class="hint">Scroll inside the chart to see the full dashboard.</p>
+          <div
+            class="viz"
+            role="region"
+            aria-label="Scrollable interactive Tableau dashboard"
+            tabindex="0"
+          >
+            <iframe
+              title="US National Parks Visitation Trends, interactive Tableau dashboard"
+              src="https://public.tableau.com/views/USNationalParksVisitationTrends/Dashboard?:showVizHome=no&amp;:embed=yes&amp;:toolbar=bottom&amp;:tabs=no"
+              loading="lazy"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap"><a href="index.html">Jason’s portfolio</a><a href="#top">Back to top</a></div>
+    </footer>
+  </body>
+</html>
